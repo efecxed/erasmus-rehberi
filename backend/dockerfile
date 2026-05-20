@@ -1,0 +1,15 @@
+# Temel imaj olarak hafif bir Python sürümü seçiyoruz
+FROM python:3.10-slim
+
+# Çalışma dizinini ayarlıyoruz
+WORKDIR /app
+
+# Gerekli dosyaları kopyalayıp kuruyoruz
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Tüm bot scriptlerini ve Firebase key'ini kopyalıyoruz
+COPY . .
+
+# Konteyner çalıştığında varsayılan olarak Gerçek Veri Botu'nu ateşliyoruz
+CMD ["python", "gercek_veri_botu.py"]
